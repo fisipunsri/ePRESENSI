@@ -392,10 +392,20 @@
     document.getElementById('loginScreen').classList.add('hide');
     document.getElementById('loader').classList.remove('hide');
     const frame = document.getElementById('appFrame');
-    let loaded = false;
-    frame.addEventListener('load', () => { loaded = true; document.getElementById('loader').classList.add('hide'); frame.classList.remove('hide'); });
+    let siap = false;
+    // Layar loading (logo) tetap menutupi layar sampai aplikasi mengirim sinyal 'ready',
+    // supaya halaman login bawaan Apps Script tidak sempat terlihat.
+    window.epresensiSiap = function () {
+      if (siap) return; siap = true;
+      document.getElementById('loader').classList.add('hide');
+      frame.classList.remove('hide');
+    };
+    frame.addEventListener('load', () => {
+      frame.classList.remove('hide'); // sudah termuat, tapi masih tertutup loader
+      setTimeout(window.epresensiSiap, 12000); // cadangan bila sinyal 'ready' tidak datang
+    });
     frame.src = APP_URL + (APP_URL.indexOf('?') > -1 ? '&' : '?') + 'token=' + encodeURIComponent(token);
-    setTimeout(() => { if (!loaded) document.getElementById('fallbackBtn').style.display = 'inline-block'; }, 8000);
+    setTimeout(() => { if (!siap) document.getElementById('fallbackBtn').style.display = 'inline-block'; }, 8000);
   }
 
   function saveSession(token) {
@@ -674,6 +684,20 @@
       })
       .catch(function () {});
   })();
+</script>
+
+<script>
+  // Sinyal 'ready' dari aplikasi (Apps Script): halaman utama sudah siap, loader boleh dibuka.
+  window.addEventListener('message', function (ev) {
+    var d = ev.data;
+    if (!d || d.epresensi !== 'ready') return;
+    try {
+      var root = document.getElementById('appFrame').contentWindow, w = ev.source, ok = false;
+      for (var i = 0; w && i < 8; i++) { if (w === root) { ok = true; break; } if (w.parent === w) break; w = w.parent; }
+      if (!ok) return;
+    } catch (e) { return; }
+    if (window.epresensiSiap) window.epresensiSiap();
+  });
 </script>
 </body>
 </html>
