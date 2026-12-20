@@ -206,6 +206,40 @@
 .pass-back{color:#C2185B;}
 .toast{color:#4A1230; border:1px solid rgba(225,29,116,.3); box-shadow:0 14px 30px -16px rgba(190,24,93,.4);}
 </style>
+
+<style>
+/* LOGIN BARU (poster latar). TEMPEL TEPAT SEBELUM </head>, setelah <style> "TEMA PINK GLOSSY".
+   Penyetelan cepat bila poster pengganti ukurannya beda:
+   --lg-geser = jarak poster dari atas (ruang judul), --lg-rasio = bagian poster yang tampil (lebar / tinggi). */
+#loginScreen .auth-screen.lg-screen{--lg-geser:112px; --lg-rasio:1003 / 1262; position:relative; overflow:hidden; background:linear-gradient(180deg,#E3EEFF 0%,#F2F7FF 45%,#fff 100%);}
+
+/* Kepala: poster + judul */
+#loginScreen .lg-hero{position:relative; flex:none; overflow:hidden; border-radius:0 0 34px 34px; background:linear-gradient(180deg,#1558D0 0%,#2A82EC 100%); box-shadow:0 18px 32px -18px rgba(10,70,180,.65);}
+#loginScreen .lg-hero-img{margin-top:calc(var(--lg-geser) + env(safe-area-inset-top,0px)); width:100%; aspect-ratio:var(--lg-rasio); background-size:cover; background-position:center top; background-repeat:no-repeat; -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 56px); mask-image:linear-gradient(180deg,transparent 0,#000 56px);}
+#loginScreen .lg-hero.lg-nobg{min-height:calc(250px + env(safe-area-inset-top,0px));}
+#loginScreen .lg-hero.lg-nobg .lg-hero-img{display:none;}
+#loginScreen .lg-hero-head{position:absolute; top:0; left:0; right:0; padding:calc(20px + env(safe-area-inset-top,0px)) 18px 0; text-align:center; color:#fff;}
+#loginScreen .lg-title{margin:0; font-size:31px; font-weight:800; line-height:1.05; letter-spacing:-.01em; color:#fff; filter:drop-shadow(0 2px 8px rgba(5,40,120,.5));}
+#loginScreen .lg-title span{background-image:linear-gradient(180deg,#FFD3EC,#E879D8); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;}
+#loginScreen .lg-org{display:inline-block; margin-top:7px; padding:5px 20px; border-radius:13px; background:rgba(196,206,255,.42); border:1px solid rgba(255,255,255,.4); color:#fff; font-size:13.5px; font-weight:700; line-height:1.3;}
+#loginScreen .lg-greet{margin:9px 0 0; font-size:20px; font-weight:800; line-height:1.2; text-shadow:0 2px 8px rgba(5,40,120,.55);}
+#loginScreen .lg-sub{margin:2px 0 0; font-size:12.5px; font-weight:600; line-height:1.3; text-shadow:0 1px 6px rgba(5,40,120,.6);}
+
+/* Menu Cepat */
+#loginScreen .login-body{padding-top:16px;}
+#loginScreen .menu-head h3{font-size:15.5px; font-weight:800; color:#0E2B6B;}
+#loginScreen .menu-row{justify-content:space-around;}
+#loginScreen .menu-item{color:#0E2B6B;}
+#loginScreen .bubble{width:56px; height:52px; border-radius:17px;}
+
+/* Kartu login melayang + gelombang emas di dasar */
+#loginScreen .login-actions{margin:auto 18px calc(46px + env(safe-area-inset-bottom,0px)); padding:18px 18px 16px; position:relative; z-index:1; background:rgba(255,255,255,.94); border:1px solid #FBCFE8; border-radius:28px; box-shadow:0 16px 34px -18px rgba(190,24,93,.45);}
+#loginScreen .btn-google{color:#B0136A;}
+#loginScreen .or-div{margin:12px 0;}
+#loginScreen .login-note{margin-top:12px !important; color:#7A2360;}
+#loginScreen .auth-screen.lg-screen::after{content:''; position:absolute; left:0; right:0; bottom:0; height:60px; pointer-events:none; z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38C96 6 190 4 270 26S396 38 432 12V60H0Z' fill='%231558D0'/%3E%3Cpath d='M0 38C96 6 190 4 270 26S396 38 432 12' fill='none' stroke='%23F5B82E' stroke-width='3.5'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;}
+</style>
 </head>
 <body>
 
@@ -221,45 +255,15 @@
 </svg>
 
 <div id="loginScreen">
-  <div class="auth-screen">
-    <div class="login-hero">
-      <div class="wordmark lg"><b>ePRESENSI</b><span>FISIP UNSRI</span></div>
-      <p class="login-greet">Selamat Datang!</p>
-      <p class="login-sub">Presensi digital FISIP Universitas Sriwijaya</p>
-
-      <svg class="login-illus" viewBox="0 0 360 232" role="img" aria-label="Ilustrasi presensi lewat ponsel">
-        <defs>
-          <path id="spark" d="M0-9 2.4-2.4 9 0 2.4 2.4 0 9-2.4 2.4-9 0-2.4-2.4Z"/>
-        </defs>
-        <circle cx="180" cy="120" r="100" fill="rgba(255,255,255,.10)"/>
-        <circle cx="180" cy="120" r="70" fill="rgba(255,255,255,.10)"/>
-        <path d="M22 232c6-40 26-64 52-74-6 26-4 52 10 74z" fill="#0B4CA8" opacity=".55"/>
-        <path d="M338 232c-6-38-24-60-50-70 6 24 4 48-10 70z" fill="#0B4CA8" opacity=".55"/>
-        <path d="M58 232c2-26 14-44 32-54-2 20 0 38 8 54z" fill="#0A3F91" opacity=".6"/>
-        <path d="M302 232c-2-24-12-42-30-52 2 20 0 36-8 52z" fill="#0A3F91" opacity=".6"/>
-
-        <rect x="134" y="26" width="92" height="190" rx="18" fill="#fff"/>
-        <rect x="142" y="38" width="76" height="166" rx="11" fill="#E8F3FE"/>
-        <rect x="166" y="29" width="28" height="5" rx="2.5" fill="#C6DDF6"/>
-        <circle cx="180" cy="96" r="30" fill="#0A63CC"/>
-        <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-map-pin" x="164" y="80" width="32" height="32"/></g>
-        <circle cx="207" cy="70" r="11" fill="#22C06A" stroke="#E8F3FE" stroke-width="3"/>
-        <path d="m202 70 3.6 3.6 6.4-7.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="156" y="140" width="48" height="7" rx="3.5" fill="#B7D3F3"/>
-        <rect x="164" y="154" width="32" height="7" rx="3.5" fill="#D3E5F8"/>
-        <rect x="152" y="172" width="56" height="20" rx="10" fill="#0A63CC"/>
-
-        <g transform="rotate(-9 92 66)"><rect x="70" y="44" width="44" height="44" rx="12" fill="#fff"/><g fill="none" stroke="#0A63CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock" x="80" y="54" width="24" height="24"/></g></g>
-        <g transform="rotate(8 268 78)"><rect x="246" y="56" width="44" height="44" rx="12" fill="#fff"/><g fill="none" stroke="#0A63CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-camera" x="256" y="66" width="24" height="24"/></g></g>
-        <g transform="rotate(7 96 150)"><rect x="76" y="130" width="40" height="40" rx="11" fill="#fff"/><g fill="none" stroke="#0A63CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-calendar-days" x="84" y="138" width="24" height="24"/></g></g>
-        <g transform="rotate(-8 262 160)"><rect x="242" y="138" width="40" height="40" rx="11" fill="#fff"/><g fill="none" stroke="#0A63CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-history" x="250" y="146" width="24" height="24"/></g></g>
-
-        <use href="#spark" transform="translate(46 44) scale(.9)" fill="#fff"/>
-        <use href="#spark" transform="translate(316 36) scale(.75)" fill="#fff"/>
-        <use href="#spark" transform="translate(300 122) scale(.6)" fill="#fff"/>
-        <use href="#spark" transform="translate(62 112) scale(.55)" fill="#fff"/>
-        <use href="#spark" transform="translate(128 12) scale(.5)" fill="#fff"/>
-      </svg>
+  <div class="auth-screen lg-screen">
+    <div class="lg-hero lg-nobg" id="lgHero">
+      <div class="lg-hero-img" id="lgHeroImg"></div>
+      <div class="lg-hero-head">
+        <h1 class="lg-title"><span>e</span>PRESENSI</h1>
+        <div class="lg-org">FISIP UNSRI</div>
+        <p class="lg-greet">Selamat Datang!</p>
+        <p class="lg-sub">Presensi digital FISIP Universitas Sriwijaya</p>
+      </div>
     </div>
 
     <div class="login-body">
@@ -611,6 +615,50 @@
         try { ev.source.postMessage({ epresensi: 'info', act: 'result', id: d.id, info: info }, '*'); } catch (e) {}
       });
     });
+  })();
+</script>
+
+<script>
+  // ===== Latar halaman login yang bisa diganti =====
+  // Sumber link: sel B4 sheet "Pengaturan Presensi" (dibaca lewat Apps Script ?api=latar).
+  // Bila sel B4 kosong / belum bisa dibaca, dipakai CADANGAN di bawah (nama file di repo GitHub Pages ini).
+  (function () {
+    const CADANGAN = 'latar-2027.png'; // kosongkan ('') bila ingin latar biru polos sebagai cadangan
+    const KUNCI = 'epresensi_latar_login';
+    const hero = document.getElementById('lgHero'), img = document.getElementById('lgHeroImg');
+    if (!hero || !img) return;
+    function aman(u) {
+      u = String(u || '').trim();
+      if (!u || /["'()<>\s\\]/.test(u)) return '';
+      if (/^[a-z][a-z0-9+.-]*:/i.test(u) && !/^https:/i.test(u)) return '';
+      return u;
+    }
+    function terapkan(u, sudahCadangan) {
+      u = aman(u);
+      if (!u) { hero.classList.add('lg-nobg'); img.style.backgroundImage = ''; return; }
+      const t = new Image();
+      t.onload = function () { img.style.backgroundImage = 'url("' + u + '")'; hero.classList.remove('lg-nobg'); };
+      t.onerror = function () { if (!sudahCadangan && u !== aman(CADANGAN)) terapkan(CADANGAN, true); };
+      t.src = u;
+    }
+    let tersimpan = '';
+    try { tersimpan = aman(localStorage.getItem(KUNCI)); } catch (e) {}
+    let dipakai = tersimpan || CADANGAN;
+    terapkan(dipakai);
+
+    // Ambil link terbaru dari sheet hanya bila layar login sedang tampil.
+    const login = document.getElementById('loginScreen');
+    if (typeof APP_URL === 'undefined' || !login || login.classList.contains('hide')) return;
+    fetch(APP_URL + (APP_URL.indexOf('?') > -1 ? '&' : '?') + 'api=latar')
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.success) return;
+        const u = aman(res.url);
+        try { if (u) localStorage.setItem(KUNCI, u); else localStorage.removeItem(KUNCI); } catch (e) {}
+        const baru = u || CADANGAN;
+        if (baru !== dipakai) { dipakai = baru; terapkan(baru); }
+      })
+      .catch(function () {});
   })();
 </script>
 </body>
