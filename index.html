@@ -208,37 +208,53 @@
 </style>
 
 <style>
-/* LOGIN BARU (poster latar). TEMPEL TEPAT SEBELUM </head>, setelah <style> "TEMA PINK GLOSSY".
-   Penyetelan cepat bila poster pengganti ukurannya beda:
-   --lg-geser = jarak poster dari atas (ruang judul), --lg-rasio = bagian poster yang tampil (lebar / tinggi). */
-#loginScreen .auth-screen.lg-screen{--lg-geser:112px; --lg-rasio:1003 / 1262; position:relative; overflow:hidden; background:linear-gradient(180deg,#E3EEFF 0%,#F2F7FF 45%,#fff 100%);}
+/* LOGIN BARU (poster latar) - SATU LAYAR PENUH.
+   Judul di atas, poster mengisi sisa tinggi layar, menu + kartu login di bawah.
+   --lg-fokus = bagian poster yang dipertahankan bila layar pendek (100% = bawah, 0% = atas). */
+#loginScreen{overflow:hidden;}
+#loginScreen .auth-screen.lg-screen{--lg-fokus:100%; position:relative; overflow:hidden; height:100%; min-height:0; background:linear-gradient(180deg,#E3EEFF 0%,#F2F7FF 45%,#fff 100%);}
 
-/* Kepala: poster + judul */
-#loginScreen .lg-hero{position:relative; flex:none; overflow:hidden; border-radius:0 0 34px 34px; background:linear-gradient(180deg,#1558D0 0%,#2A82EC 100%); box-shadow:0 18px 32px -18px rgba(10,70,180,.65);}
-#loginScreen .lg-hero-img{margin-top:calc(var(--lg-geser) + env(safe-area-inset-top,0px)); width:100%; aspect-ratio:var(--lg-rasio); background-size:cover; background-position:center top; background-repeat:no-repeat; -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 56px); mask-image:linear-gradient(180deg,transparent 0,#000 56px);}
-#loginScreen .lg-hero.lg-nobg{min-height:calc(250px + env(safe-area-inset-top,0px));}
-#loginScreen .lg-hero.lg-nobg .lg-hero-img{display:none;}
-#loginScreen .lg-hero-head{position:absolute; top:0; left:0; right:0; padding:calc(20px + env(safe-area-inset-top,0px)) 18px 0; text-align:center; color:#fff;}
-#loginScreen .lg-title{margin:0; font-size:31px; font-weight:800; line-height:1.05; letter-spacing:-.01em; color:#fff; filter:drop-shadow(0 2px 8px rgba(5,40,120,.5));}
+/* Kepala: judul + poster */
+#loginScreen .lg-hero{position:relative; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:hidden; border-radius:0 0 34px 34px; background:linear-gradient(180deg,#1558D0 0%,#2A82EC 100%); box-shadow:0 18px 32px -18px rgba(10,70,180,.65);}
+#loginScreen .lg-hero-head{flex:none; padding:calc(14px + env(safe-area-inset-top,0px)) 18px 8px; text-align:center; color:#fff;}
+#loginScreen .lg-title{margin:0; font-size:clamp(30px,8.8vw,38px); font-weight:800; line-height:1.05; letter-spacing:-.01em; color:#fff; filter:drop-shadow(0 2px 8px rgba(5,40,120,.5));}
 #loginScreen .lg-title span{background-image:linear-gradient(180deg,#FFD3EC,#E879D8); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;}
-#loginScreen .lg-org{display:inline-block; margin-top:7px; padding:5px 20px; border-radius:13px; background:rgba(196,206,255,.42); border:1px solid rgba(255,255,255,.4); color:#fff; font-size:13.5px; font-weight:700; line-height:1.3;}
-#loginScreen .lg-greet{margin:9px 0 0; font-size:20px; font-weight:800; line-height:1.2; text-shadow:0 2px 8px rgba(5,40,120,.55);}
-#loginScreen .lg-sub{margin:2px 0 0; font-size:12.5px; font-weight:600; line-height:1.3; text-shadow:0 1px 6px rgba(5,40,120,.6);}
+#loginScreen .lg-org{display:inline-block; margin-top:6px; padding:5px 20px; border-radius:13px; background:rgba(196,206,255,.42); border:1px solid rgba(255,255,255,.4); color:#fff; font-size:clamp(13px,3.7vw,14.5px); font-weight:700; line-height:1.3;}
+#loginScreen .lg-hero-img{flex:1 1 auto; min-height:0; width:100%; background-size:cover; background-position:center var(--lg-fokus); background-repeat:no-repeat; -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px); mask-image:linear-gradient(180deg,transparent 0,#000 40px);}
+#loginScreen .lg-hero.lg-nobg .lg-hero-img{display:none;}
 
 /* Menu Cepat */
-#loginScreen .login-body{padding-top:16px;}
-#loginScreen .menu-head h3{font-size:15.5px; font-weight:800; color:#0E2B6B;}
+#loginScreen .login-body{flex:none; justify-content:flex-start; gap:0; padding:clamp(8px,1.6vh,14px) 0 0;}
+#loginScreen .menu-head{margin-bottom:clamp(6px,1.2vh,10px);}
+#loginScreen .menu-head h3{font-size:15px; font-weight:800; color:#0E2B6B;}
 #loginScreen .menu-row{justify-content:space-around;}
-#loginScreen .menu-item{color:#0E2B6B;}
-#loginScreen .bubble{width:56px; height:52px; border-radius:17px;}
+#loginScreen .menu-item{color:#0E2B6B; gap:clamp(4px,.8vh,7px); font-size:11.5px;}
+#loginScreen .bubble{width:clamp(44px,6.4vh,56px); height:clamp(40px,5.9vh,52px); border-radius:16px; font-size:clamp(19px,2.8vh,22px);}
 
 /* Kartu login melayang + gelombang emas di dasar */
-#loginScreen .login-actions{margin:auto 18px calc(46px + env(safe-area-inset-bottom,0px)); padding:18px 18px 16px; position:relative; z-index:1; background:rgba(255,255,255,.94); border:1px solid #FBCFE8; border-radius:28px; box-shadow:0 16px 34px -18px rgba(190,24,93,.45);}
+#loginScreen .login-actions{flex:none; margin:clamp(8px,1.6vh,14px) 18px calc(clamp(34px,5vh,44px) + env(safe-area-inset-bottom,0px)); padding:clamp(12px,2vh,16px) 18px clamp(10px,1.6vh,14px); position:relative; z-index:1; background:rgba(255,255,255,.94); border:1px solid #FBCFE8; border-radius:28px; box-shadow:0 16px 34px -18px rgba(190,24,93,.45);}
+#loginScreen .btn-google,#loginScreen .btn-pass{height:clamp(44px,6.2vh,52px);}
 #loginScreen .btn-google{color:#B0136A;}
-#loginScreen .or-div{margin:12px 0;}
-#loginScreen .login-note{margin-top:12px !important; color:#7A2360;}
+#loginScreen .or-div{margin:clamp(6px,1.2vh,12px) 0;}
+#loginScreen .login-note{margin-top:clamp(6px,1.2vh,12px) !important; color:#7A2360; font-size:11.5px;}
+
+/* Form password dibuat ringkas supaya tetap muat satu layar */
+#loginScreen .pass-box .or-div{display:none;}
+#loginScreen .pass-head{margin-bottom:8px;}
+#loginScreen .pass-wrap{margin-bottom:10px;}
+#loginScreen .pass-wrap input{padding-top:12px; padding-bottom:12px;}
+#loginScreen .btn-pass-go{padding:13px 18px;}
+#loginScreen .pass-back{margin-top:8px;}
+
 #loginScreen .auth-screen.lg-screen::after{content:''; position:absolute; left:0; right:0; bottom:0; height:60px; pointer-events:none; z-index:0;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38C96 6 190 4 270 26S396 38 432 12V60H0Z' fill='%231558D0'/%3E%3Cpath d='M0 38C96 6 190 4 270 26S396 38 432 12' fill='none' stroke='%23F5B82E' stroke-width='3.5'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;}
+
+/* Layar sangat pendek (HP landscape / keyboard terbuka): boleh scroll agar tombol tidak terpotong */
+@media (max-height:560px){
+  #loginScreen{overflow-y:auto;}
+  #loginScreen .auth-screen.lg-screen{height:auto; min-height:100%;}
+  #loginScreen .lg-hero-img{min-height:150px;}
+}
 </style>
 </head>
 <body>
@@ -257,13 +273,11 @@
 <div id="loginScreen">
   <div class="auth-screen lg-screen">
     <div class="lg-hero lg-nobg" id="lgHero">
-      <div class="lg-hero-img" id="lgHeroImg"></div>
       <div class="lg-hero-head">
         <h1 class="lg-title"><span>e</span>PRESENSI</h1>
         <div class="lg-org">FISIP UNSRI</div>
-        <p class="lg-greet">Selamat Datang!</p>
-        <p class="lg-sub">Presensi digital FISIP Universitas Sriwijaya</p>
       </div>
+      <div class="lg-hero-img" id="lgHeroImg"></div>
     </div>
 
     <div class="login-body">
