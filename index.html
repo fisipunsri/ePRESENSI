@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ePRESENSI FISIP UNSRI</title>
 <link rel="icon" href="https://lh3.googleusercontent.com/d/1y7uSeQTv9gfPLRiTM7yYbW74Cpv6DXJp" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -256,6 +256,44 @@
   #loginScreen .lg-hero-img{min-height:150px;}
 }
 </style>
+
+<style>
+/* ===== FIX PWA iOS: halaman terkunci, tidak bisa digeser/dipantulkan ===== */
+html{
+  width:100%; height:100%; overflow:hidden;
+  background:#FFE4EF; /* warna latar pink, bukan biru gelap, kalau ada pantulan */
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  overscroll-behavior:none;
+  touch-action:manipulation; /* matikan zoom ketuk-dua-kali */
+}
+body{
+  position:fixed; top:0; left:0; right:0; bottom:0;
+  width:100%; height:100%; margin:0; overflow:hidden;
+  background:#FFE4EF;
+  overscroll-behavior:none;
+}
+iframe{top:0; left:0; width:100%; height:100%;}
+
+/* Layar login dan pemeliharaan: gulir tidak menjalar ke halaman */
+#loginScreen,#maintScreen{overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;}
+
+/* iOS memperbesar layar otomatis kalau isian teks < 16px */
+.pass-wrap input{font-size:16px;}
+
+/* Notifikasi tidak tertutup poni/status bar */
+.toast{top:calc(14px + env(safe-area-inset-top,0px));}
+</style>
+<script>
+/* iOS: cegah pinch-zoom (membuat halaman bisa digeser) */
+['gesturestart','gesturechange','gestureend'].forEach(function (n) {
+  document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false });
+});
+document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+/* iOS: setelah keyboard menutup, kembalikan posisi halaman ke awal */
+document.addEventListener('focusout', function () {
+  setTimeout(function () { window.scrollTo(0, 0); }, 60);
+});
+</script>
 </head>
 <body>
 
